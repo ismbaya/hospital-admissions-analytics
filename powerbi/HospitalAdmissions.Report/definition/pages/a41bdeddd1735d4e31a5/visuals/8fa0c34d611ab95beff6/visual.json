@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "8fa0c34d611ab95beff6",
+  "position": {
+    "x": 20,
+    "y": 485,
+    "z": 11000,
+    "width": 1240,
+    "height": 225,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "medical_condition"
+                }
+              },
+              "queryRef": "admissions.medical_condition",
+              "nativeQueryRef": "medical_condition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Total Admissions"
+                }
+              },
+              "queryRef": "admissions.Total Admissions",
+              "nativeQueryRef": "Total Admissions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Avg Length Of Stay"
+                }
+              },
+              "queryRef": "admissions.Avg Length Of Stay",
+              "nativeQueryRef": "Avg Length Of Stay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Avg Bill"
+                }
+              },
+              "queryRef": "admissions.Avg Bill",
+              "nativeQueryRef": "Avg Bill"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Total Billed"
+                }
+              },
+              "queryRef": "admissions.Total Billed",
+              "nativeQueryRef": "Total Billed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Emergency %"
+                }
+              },
+              "queryRef": "admissions.Emergency %",
+              "nativeQueryRef": "Emergency %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Abnormal Results %"
+                }
+              },
+              "queryRef": "admissions.Abnormal Results %",
+              "nativeQueryRef": "Abnormal Results %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Condition summary'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

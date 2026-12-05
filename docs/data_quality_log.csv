@@ -1,0 +1,7 @@
+check,records,action
+Rows in raw file,55500,
+Exact duplicate rows removed (after fixing name case),534,Dropped
+Missing dates or discharge before admission,0,Flagged
+Negative billing amount,106,"Kept, billing set to missing, flagged"
+Direct identifiers dropped,0,"name, doctor, hospital name, room number"
+Rows in clean file,54966,

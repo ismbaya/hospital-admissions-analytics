@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "071c8d69e6812fa53875",
+  "position": {
+    "x": 270.4,
+    "y": 90,
+    "z": 5000,
+    "width": 238.4,
+    "height": 110,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Avg Bill"
+                }
+              },
+              "queryRef": "admissions.Avg Bill",
+              "nativeQueryRef": "Avg Bill"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

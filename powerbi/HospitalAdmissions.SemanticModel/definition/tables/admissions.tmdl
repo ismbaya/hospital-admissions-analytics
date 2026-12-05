@@ -1,0 +1,184 @@
+table admissions
+	lineageTag: fd2e878b-353b-acfe-0daa-078852ffd0a6
+
+	measure 'Total Admissions' = COUNTROWS(admissions)
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: caee6e78-3733-3bfc-78e0-5cc14183660e
+
+	measure Patients = DISTINCTCOUNT(admissions[patient_key])
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 1ba28d27-a573-eebc-b8ce-a02642989692
+
+	measure 'Admissions Last Year' = CALCULATE([Total Admissions], SAMEPERIODLASTYEAR(dim_date[date]))
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 5d310248-86bb-acbf-d27e-6a34f86d0068
+
+	measure 'Admissions YoY %' = DIVIDE([Total Admissions] - [Admissions Last Year], [Admissions Last Year])
+		formatString: 0.0%
+		displayFolder: Volume
+		lineageTag: 5dabc68e-ff06-ed03-effa-3e182c3f306d
+
+	measure 'Emergency %' = DIVIDE(CALCULATE([Total Admissions], admissions[admission_type] = "Emergency"), [Total Admissions])
+		formatString: 0.0%
+		displayFolder: Volume
+		lineageTag: 8bd22db1-58a9-f1c5-e569-961a3ff1a52f
+
+	measure 'Avg Length Of Stay' = AVERAGE(admissions[length_of_stay_days])
+		formatString: 0.0
+		displayFolder: Care
+		lineageTag: f85f9fe0-767c-0b1b-b6b9-f751ba46ab56
+
+	measure 'Abnormal Results %' = DIVIDE(CALCULATE([Total Admissions], admissions[abnormal_result] = "Yes"), [Total Admissions])
+		formatString: 0.0%
+		displayFolder: Care
+		lineageTag: 67a35394-19b5-f644-9a48-8a006991907a
+
+	measure 'Total Billed' = SUM(admissions[billing_amount])
+		formatString: $#,0
+		displayFolder: Billing
+		lineageTag: 1ca0a63a-c0ab-64fd-5030-fd77731f8065
+
+	measure 'Avg Bill' = AVERAGE(admissions[billing_amount])
+		formatString: $#,0
+		displayFolder: Billing
+		lineageTag: 29bdf3c3-f6a5-6b56-9802-c39119cb7b7f
+
+	measure 'Billed YTD' = TOTALYTD([Total Billed], dim_date[date])
+		formatString: $#,0
+		displayFolder: Billing
+		lineageTag: 6cb1d2de-c631-5a81-2239-338c0aec7d71
+
+	measure 'Negative Bills Flagged' = CALCULATE([Total Admissions], admissions[flag_negative_billing] = "Yes")
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: f8d670d5-e936-b49e-f7f2-29633d4d00be
+
+	column admission_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: admission_id
+		lineageTag: b54b6f4e-3191-e3ed-4867-e9decda0af21
+
+	column patient_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: patient_key
+		lineageTag: 74af0da3-12da-ecac-87d1-45e33506691b
+
+	column hospital_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hospital_key
+		lineageTag: f16255f0-17e6-0223-8768-7bccf73ba447
+
+	column age
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: age
+		lineageTag: 112ef06f-8e6e-1cbb-f791-48af6a891dcb
+
+	column age_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_group
+		lineageTag: a3cd90dc-d7f1-97c0-af57-0f7a723449ec
+
+	column gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender
+		lineageTag: 320c17ca-9b39-5515-bb98-29c1cf4b1f6e
+
+	column blood_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: blood_type
+		lineageTag: ee497941-ffb9-b37b-ded1-78598f97cc90
+
+	column medical_condition
+		dataType: string
+		summarizeBy: none
+		sourceColumn: medical_condition
+		lineageTag: c3409471-f946-e760-ecfe-bf4ddd5e5997
+
+	column admission_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: admission_type
+		lineageTag: c8c35373-a89d-cb86-8eb0-9c6a0532e29d
+
+	column insurance_provider
+		dataType: string
+		summarizeBy: none
+		sourceColumn: insurance_provider
+		lineageTag: 25bfd947-f7eb-9898-9c2d-963eda3e107b
+
+	column medication
+		dataType: string
+		summarizeBy: none
+		sourceColumn: medication
+		lineageTag: 713c006a-1da8-3c86-0504-6fffd5440260
+
+	column test_results
+		dataType: string
+		summarizeBy: none
+		sourceColumn: test_results
+		lineageTag: e44bb767-630d-520d-b460-8835139473b9
+
+	column abnormal_result
+		dataType: string
+		summarizeBy: none
+		sourceColumn: abnormal_result
+		lineageTag: 77cdde05-283f-cc57-8607-cd2e82256ed0
+
+	column date_of_admission
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: date_of_admission
+		lineageTag: 7302fbc8-3b71-b402-1270-bd0245c999e4
+
+	column discharge_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: discharge_date
+		lineageTag: 5d5e3cd0-7f28-2229-e789-6c960b3a8f11
+
+	column length_of_stay_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: length_of_stay_days
+		lineageTag: 8d4ff765-866c-1d72-2278-5e24cd421abe
+
+	column stay_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: stay_band
+		lineageTag: 2b1c40a6-4473-db34-f6a1-835db2c10a9d
+
+	column billing_amount
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: billing_amount
+		lineageTag: 1764e513-b5a7-415e-b200-7abd4dd078ae
+
+	column flag_negative_billing
+		dataType: string
+		summarizeBy: none
+		sourceColumn: flag_negative_billing
+		lineageTag: e5e9cfb6-ad98-7721-4001-eb28538eb542
+
+	partition admissions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "admissions_clean.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"admission_id", "patient_key", "hospital_key", "age", "age_group", "gender", "blood_type", "medical_condition", "admission_type", "insurance_provider", "medication", "test_results", "abnormal_result", "date_of_admission", "discharge_date", "length_of_stay_days", "stay_band", "billing_amount", "flag_negative_billing"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"admission_id", type text}, {"patient_key", type text}, {"hospital_key", type text}, {"age", Int64.Type}, {"age_group", type text}, {"gender", type text}, {"blood_type", type text}, {"medical_condition", type text}, {"admission_type", type text}, {"insurance_provider", type text}, {"medication", type text}, {"test_results", type text}, {"abnormal_result", type text}, {"date_of_admission", type date}, {"discharge_date", type date}, {"length_of_stay_days", Int64.Type}, {"stay_band", type text}, {"billing_amount", type number}, {"flag_negative_billing", type text}}, "en-GB")
+				in
+				    Typed

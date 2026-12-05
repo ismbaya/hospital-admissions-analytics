@@ -1,0 +1,5 @@
+check_name,records
+Negative bills (excluded from billing),106
+Missing billing,106
+Discharge before admission,0
+Duplicate admission IDs,0

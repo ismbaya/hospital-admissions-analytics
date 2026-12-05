@@ -1,0 +1,7 @@
+medical_condition,admissions,avg_length_of_stay,avg_bill,total_billed,pct_emergency,pct_abnormal
+Arthritis,9218,15.5,25543.0,235173465.0,33.3,34.2
+Diabetes,9216,15.4,25714.0,236494659.0,32.4,34.0
+Hypertension,9151,15.4,25560.0,233386943.0,32.5,32.5
+Obesity,9146,15.4,25859.0,236017058.0,33.9,33.9
+Cancer,9140,15.5,25206.0,229903235.0,32.7,33.8
+Asthma,9095,15.7,25685.0,233146239.0,32.7,32.8

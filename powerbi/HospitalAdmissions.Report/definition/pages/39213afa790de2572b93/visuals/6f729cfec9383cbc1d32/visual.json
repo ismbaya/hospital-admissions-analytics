@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "6f729cfec9383cbc1d32",
+  "position": {
+    "x": 1063.3333333333333,
+    "y": 90,
+    "z": 9000,
+    "width": 196.66666666666666,
+    "height": 110,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "admissions"
+                    }
+                  },
+                  "Property": "Abnormal Results %"
+                }
+              },
+              "queryRef": "admissions.Abnormal Results %",
+              "nativeQueryRef": "Abnormal Results %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

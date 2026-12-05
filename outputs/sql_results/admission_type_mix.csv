@@ -1,0 +1,4 @@
+admission_type,admissions,pct,avg_length_of_stay
+Elective,18473,33.6,15.5
+Emergency,18102,32.9,15.6
+Urgent,18391,33.5,15.4
