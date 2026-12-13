@@ -22,6 +22,20 @@ One honest caveat: this is a synthetic dataset, and almost every split (conditio
 - Patient names, doctor names, hospital names and room numbers are dropped. Patients and hospitals get salted SHA-256 keys, so repeat admissions can still be linked without anyone being named. The raw file is not published.
 - Length of stay, age group, stay band and month fields are derived for analysis.
 
+## Power BI dashboard
+
+The report is in [`powerbi/HospitalAdmissions.pbix`](powerbi/HospitalAdmissions.pbix) (also saved as a Power BI project, `.pbip`, in the same folder).
+
+**Admissions overview**
+
+![Admissions overview](powerbi/screens/page1-admissions-overview.png)
+
+**Billing**
+
+![Billing](powerbi/screens/page2-billing.png)
+
+To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to this repo's data\clean folder.
+
 ## How it is built
 
 | Step | Tool | Files |
