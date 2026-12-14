@@ -79,5 +79,5 @@ tables = [
 ]
 pb.build(ROOT / "powerbi", "HospitalAdmissions", tables, measures, pages,
          relationships=[(T, "date_of_admission", "dim_date", "date")],
-         data_folder=r"C:\PortfolioData\Documents\GitHub\hospital-admissions-analytics\data\clean" + "\\")
+         data_folder=r"C:\PortfolioData\hospital-admissions-analytics\data\clean" + "\\")
 print("Power BI project written")

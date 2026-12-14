@@ -1,2 +1,2 @@
-expression DataFolder = "C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\hospital-admissions-analytics\data\clean\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolder = "C:\PortfolioData\hospital-admissions-analytics\data\clean\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 5bb0954e-4669-6d94-346d-05ca66ff836a

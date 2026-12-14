@@ -34,7 +34,7 @@ The report is in [`powerbi/HospitalAdmissions.pbix`](powerbi/HospitalAdmissions.
 
 ![Billing](powerbi/screens/page2-billing.png)
 
-To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to this repo's data\clean folder.
+To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to the data\clean folder wherever you cloned this repo, ending with a backslash. It ships set to `C:\PortfolioData\hospital-admissions-analytics\data\clean\`.
 
 ## How it is built
 
